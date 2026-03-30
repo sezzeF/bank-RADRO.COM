@@ -1,0 +1,38 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<h2>Профиль</h2>
+
+<p>Пользователь: {{ user.username }}</p>
+
+<a href="{% url 'logout' %}">Выйти</a>
+
+<hr>
+
+<h3>Добавить расход</h3>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="number" name="amount" placeholder="Сумма"><br>
+    <input type="text" name="category" placeholder="Категория (еда, транспорт...)"><br>
+    <button type="submit">Добавить</button>
+</form>
+
+<hr>
+
+<h3>Всего потрачено: {{ total }}</h3>
+
+<h3>Мои расходы</h3>
+
+{% for exp in expenses %}
+    <div style="border:1px solid black; margin:10px; padding:10px;">
+        <p><b>{{ exp.amount }} сом</b></p>
+        <p>{{ exp.category }}</p>
+        <small>{{ exp.created_at }}</small>
+    </div>
+{% empty %}
+    <p>Расходов пока нет</p>
+{% endfor %}
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
